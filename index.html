@@ -11,6 +11,7 @@
   Sube junto a este archivo: logo.webp, icono.png y la carpeta capturas/ con tus fotos in game.
 -->
 <link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0e1117;--bg2:#151a1f;--line:#26302c;--ink:#eef2ef;--mute:#98a59d;--g:#47e07f}
@@ -40,6 +41,10 @@ h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .player .empty[hidden]{display:none}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0 0}
 
+.ios{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:22px}
+.ios img{width:96px;height:96px;border-radius:20px}
+.ios p{margin:0 0 14px;color:var(--mute);font-size:15px}
+@media(max-width:520px){.ios{grid-template-columns:minmax(0,1fr);text-align:center}.ios img{margin:0 auto}}
 section{padding:30px 0}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:700px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -121,6 +126,17 @@ footer a{color:var(--mute);margin-right:16px}
 
   <!-- ANUNCIO 300x250 -->
   <div class="ad" style="width:300px;height:250px">Anuncio 300×250</div>
+
+  <section id="ios">
+    <h2>Juega en iPhone y iPad</h2>
+    <div class="ios">
+      <img src="apple-touch-icon.png" alt="">
+      <div>
+        <p>Sin descargas: juega directamente en Safari, a pantalla completa: en vertical en iPhone y en horizontal en iPad. Para que se vea sin barras, añádelo a tu pantalla de inicio desde el botón Compartir.</p>
+        <a class="btn btn-g" href="jugar.html">Jugar en iOS</a>
+      </div>
+    </div>
+  </section>
 
   <section id="descargas">
     <h2>Descargas</h2>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>GREEN OPS: RECON · Jugar</title>
+<!-- Pantalla completa en iPhone/iPad al añadirlo a la pantalla de inicio -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Green Ops">
+<meta name="theme-color" content="#0e1117">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icono.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#0e1117;--card:#151a1f;--line:#26302c;--ink:#eef2ef;--mute:#98a59d;--g:#47e07f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+/* El juego ocupa toda la pantalla, respetando la muesca del iPhone */
+#game{position:fixed;inset:0;width:100%;height:100%;border:0;background:#000}
+.pad{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+/* Aviso de girar el móvil: solo vertical */
+#rotate{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bg);text-align:center;padding:24px}
+#rotate svg{width:64px;height:64px;animation:rot 2s ease-in-out infinite}
+@keyframes rot{0%,30%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+/* iPhone/móvil: solo vertical · iPad/tablet: solo horizontal (lo decide el script) */
+#rotate.on{display:flex}
+html.tablet #rotate svg{animation-name:rot2}
+@keyframes rot2{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+/* Consejo para iOS: añadir a pantalla de inicio */
+#tip{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;background:rgba(14,17,23,.97);padding:24px}
+#tip[hidden]{display:none}
+.box{max-width:360px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;text-align:center}
+.box img{width:96px;height:96px;border-radius:18px;margin-bottom:10px}
+.box h1{font-size:20px;margin:0 0 8px}
+.box ol{text-align:left;color:var(--mute);font-size:15px;padding-left:20px;margin:0 0 18px}
+.box b{color:var(--ink)}
+.btn{display:block;width:100%;padding:14px;border-radius:8px;border:0;font:600 16px system-ui,sans-serif;cursor:pointer;margin-top:8px}
+.btn-g{background:var(--g);color:#06140c}
+.btn-o{background:none;color:var(--ink);border:1px solid #3a4a41}
+.share{display:inline-block;vertical-align:-3px;width:18px;height:18px}
+</style>
+</head>
+<body>
+
+<!-- El juego: sube la carpeta del ZIP como "juego" (con su index.html dentro) -->
+<iframe id="game" class="pad" title="GREEN OPS: RECON" allow="autoplay; fullscreen"></iframe>
+
+<div id="rotate" role="alert">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="6" width="24" height="52" rx="5" fill="none" stroke="#47e07f" stroke-width="4"/><circle cx="32" cy="50" r="2.5" fill="#47e07f"/></svg>
+  <strong id="rotT">Gira el móvil</strong>
+  <span style="color:var(--mute)" id="rotS">GREEN OPS: RECON se juega en vertical.</span>
+</div>
+
+<div id="tip" hidden>
+  <div class="box">
+    <img src="apple-touch-icon.png" alt="">
+    <h1>Juega a pantalla completa</h1>
+    <ol>
+      <li>Toca <b>Compartir</b> <svg class="share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 12v8h14v-8" fill="none" stroke="#47e07f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> en la barra de Safari.</li>
+      <li>Elige <b>Añadir a pantalla de inicio</b>.</li>
+      <li>Abre <b>Green Ops</b> desde el icono: se abrirá a pantalla completa, sin barras.</li>
+      <li id="tipOri">Juega con el móvil en <b>vertical</b>.</li>
+    </ol>
+    <button class="btn btn-g" id="playNow">Jugar ahora en Safari</button>
+  </div>
+</div>
+
+<script>
+{
+  const game = document.getElementById('game');
+  const tip = document.getElementById('tip');
+  const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  // iPad (también los que se identifican como Mac) o tablet grande → horizontal; móvil → vertical
+  const isIPad = /iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isTablet = isIPad || (matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) >= 600);
+  const want = isTablet ? 'landscape' : 'portrait';
+  if (isTablet) {
+    document.documentElement.classList.add('tablet');
+    document.getElementById('rotT').textContent = 'Gira el iPad';
+    document.getElementById('rotS').textContent = 'En iPad, GREEN OPS: RECON se juega en horizontal.';
+  }
+  const rot = document.getElementById('rotate');
+  const touch = matchMedia('(pointer:coarse)').matches;
+  const checkOri = () => {
+    const land = matchMedia('(orientation: landscape)').matches;
+    rot.classList.toggle('on', touch && (want === 'portrait' ? land : !land));
+  };
+  checkOri();
+  addEventListener('resize', checkOri);
+  addEventListener('orientationchange', checkOri);
+
+  const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+
+  const start = () => {
+    if (!game.src) game.src = 'juego/index.html';
+    // Android / navegadores que lo permiten: pantalla completa y bloqueo en vertical
+    const el = document.documentElement;
+    if (el.requestFullscreen && !document.fullscreenElement) {
+      el.requestFullscreen({ navigationUI: 'hide' }).then(() => {
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock(want).catch(() => {});
+      }).catch(() => {});
+    }
+  };
+
+  if (isTablet) document.getElementById('tipOri').innerHTML = 'En iPad, juega en <b>horizontal</b>.';
+  let seen = false;
+  try { seen = sessionStorage.getItem('go_tip') === '1'; } catch (e) {}
+
+  if (isIOS && !standalone && !seen) {
+    tip.hidden = false;
+  } else {
+    game.src = 'juego/index.html';
+  }
+
+  document.getElementById('playNow').addEventListener('click', () => {
+    try { sessionStorage.setItem('go_tip', '1'); } catch (e) {}
+    tip.hidden = true;
+    start();
+  });
+
+  // Evita el zoom y el rebote de Safari al tocar rápido
+  document.addEventListener('gesturestart', e => e.preventDefault());
+  let last = 0;
+  document.addEventListener('touchend', e => { const n = Date.now(); if (n - last < 300) e.preventDefault(); last = n; }, { passive: false });
+}
+</script>
+</body>
+</html>
