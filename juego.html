@@ -3017,14 +3017,15 @@ button.stat:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgba(
       try { navigator.clipboard.writeText(c).then(function () { say('Código copiado. Guárdalo en tus notas.'); }, function () { say('Selecciona y copia el código de abajo.'); }); } catch (e) { say('Selecciona y copia el código de abajo.'); }
     });
     $('cfg-imp').addEventListener('click', function () {
-      if (t.hidden || !t.value.trim() || /^ECT1:/.test(t.value.trim()) && t.dataset.exp === '1') { t.hidden = false; t.value = ''; t.dataset.exp = ''; t.focus(); say('Pega el código y pulsa de nuevo «Cargar código».'); return; }
+      var raw = t.value.replace(/\s+/g, '');
+      if (t.hidden || !raw || raw === t.dataset.last) { t.hidden = false; t.value = ''; t.dataset.last = ''; t.focus(); say('Pega el código y pulsa de nuevo «Cargar código».'); return; }
       try {
-        var raw = t.value.trim(); if (raw.indexOf('ECT1:') !== 0) throw 0;
+        var at = raw.indexOf('ECT1:'); if (at < 0) throw 0; raw = raw.slice(at);
         var js = decodeURIComponent(escape(atob(raw.slice(5)))), o = JSON.parse(js); if (typeof o.money !== 'number') throw 0;
         window.__ns = true; localStorage.setItem(KEY, js); say('Partida cargada…'); setTimeout(function () { location.reload(); }, 400);
       } catch (e) { say('Código no válido.'); }
     });
-    $('cfg-exp').addEventListener('click', function () { t.dataset.exp = '1'; });
+    $('cfg-exp').addEventListener('click', function () { t.dataset.last = t.value.replace(/\s+/g, ''); });
   })();
   $('mus-t').addEventListener('click', function () { SND.musSet(!SND.musOn()); sndSync(); });
   $('snd-t').addEventListener('click', function () { SND.set(!SND.isOn()); sndSync(); SND.play('tap'); });
