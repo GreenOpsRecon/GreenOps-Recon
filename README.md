@@ -7,7 +7,7 @@ Construye tu imperio desde un garaje de barrio hasta dominar la ciudad. Mejora e
 | Plataforma | Enlace |
 |---|---|
 | 🌐 **Web / iOS** (sin instalar nada) | [**Jugar en el navegador**](https://greenopsrecon.github.io/GreenOps-Recon/jugar.html) |
-| 🤖 **Android** | [**Descargar APK**](https://github.com/GreenOpsRecon/GreenOps-Recon/releases/latest/download/GreenOps-Recon-v1.0.apk) |
+| 🤖 **Android** | [**Descargar APK**](https://github.com/GreenOpsRecon/GreenOps-Recon/releases/latest/download/GreenOps-Recon-Android.apk) |
 | 💻 **Windows (PC)** | [**Descargar ZIP**](https://github.com/GreenOpsRecon/GreenOps-Recon/releases/latest/download/GreenOps-Recon-Windows-x64.zip) |
 
 Todas las versiones: [página de descargas](https://github.com/GreenOpsRecon/GreenOps-Recon/releases/latest)
