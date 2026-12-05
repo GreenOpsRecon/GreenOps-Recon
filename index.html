@@ -6,7 +6,7 @@
 <title>GREEN OPS: RECON</title>
 <meta name="description" content="GREEN OPS: RECON – juego idle. Descarga gratis para Android y PC.">
 <!--
-  ANUNCIOS: Adsterra (banners 728x90, 300x250, 320x50 y 160x600). Cada hueco está marcado con ANUNCIO.
+  ANUNCIOS: Adsterra (banners 728x90, 300x250 x2, 320x50, 160x600 y Native Banner). Cada hueco está marcado con ANUNCIO.
   Sube junto a este archivo: logo.webp, icono.png y la carpeta capturas/ con tus fotos in game.
 -->
 <link rel="icon" href="icono.png">
@@ -23,6 +23,9 @@ h2{font:700 30px/1.1 Oswald,Impact,sans-serif;margin:0 0 12px}
 .ad-728{width:728px;height:90px}
 .ad-300{width:300px;height:250px}
 @media(max-width:760px){.ad-728{display:none}}
+.ad-mob{display:none}
+@media(max-width:760px){.ad-mob{display:flex}}
+.ad-native{margin:24px 0;min-height:120px}
 .rail{position:fixed;top:50%;transform:translateY(-50%);right:16px;width:160px;height:600px;display:none;z-index:5}
 @media(min-width:1400px){.rail{display:block}}
 .btn{display:inline-block;padding:13px 24px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
@@ -109,6 +112,14 @@ footer a{color:var(--mute);margin-right:16px}
   </div>
 
   <!-- CAPTURAS: fotos captura1.jpg ... captura6.jpg (16:9) -->
+  <!-- ANUNCIO 300x250 (solo móvil, tras el trailer) -->
+  <div class="ad ad-300 ad-mob">
+<script>
+  atOptions = {'key':'8144f6d0c86200a72aa625ebe04fab45','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/8144f6d0c86200a72aa625ebe04fab45"></script>
+  </div>
+
   <section id="capturas">
     <h2>Capturas</h2>
     <div class="gal" id="gal">
@@ -121,6 +132,12 @@ footer a{color:var(--mute);margin-right:16px}
     </div>
   </section>
   <div class="lb" id="lb" hidden><img alt=""><button class="btn btn-o" aria-label="Cerrar">✕</button></div>
+
+  <!-- ANUNCIO Native Banner -->
+  <div class="ad-native">
+    <script async data-cfasync="false" src="https://bellnewyork.org/21/d5d5a02268db5863298235da6473b043"></script>
+    <div id="container-d5d5a02268db5863298235da6473b043"></div>
+  </div>
 
   <!-- ANUNCIO 728x90 -->
   <div class="ad ad-728">
