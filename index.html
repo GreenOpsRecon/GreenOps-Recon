@@ -6,8 +6,7 @@
 <title>GREEN OPS: RECON</title>
 <meta name="description" content="GREEN OPS: RECON – juego idle. Descarga gratis para Android y PC.">
 <!--
-  ANUNCIOS: pega aquí el script de tu red de anuncios.
-  Cada hueco está marcado con  ANUNCIO  en el código; sustituye el <div class="ad"> por el bloque de tu red.
+  ANUNCIOS: Adsterra (banners 728x90, 300x250, 320x50 y 160x600). Cada hueco está marcado con ANUNCIO.
   Sube junto a este archivo: logo.webp, icono.png y la carpeta capturas/ con tus fotos in game.
 -->
 <link rel="icon" href="icono.png">
@@ -20,7 +19,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 a{color:var(--g)}
 .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
 h2{font:700 30px/1.1 Oswald,Impact,sans-serif;margin:0 0 12px}
-.ad{margin:24px auto;display:flex;align-items:center;justify-content:center;border:1px dashed #33433a;color:#5d6d63;font-size:13px;max-width:100%}
+.ad{margin:24px auto;display:flex;align-items:center;justify-content:center;max-width:100%;overflow:hidden}
+.ad-728{width:728px;height:90px}
+.ad-300{width:300px;height:250px}
+@media(max-width:760px){.ad-728{display:none}}
+.rail{position:fixed;top:50%;transform:translateY(-50%);right:16px;width:160px;height:600px;display:none;z-index:5}
+@media(min-width:1400px){.rail{display:block}}
 .btn{display:inline-block;padding:13px 24px;border-radius:6px;font:600 16px Inter,sans-serif;text-decoration:none;border:0;cursor:pointer}
 .btn-g{background:var(--g);color:#06140c}
 .btn-o{background:none;color:var(--ink);border:1px solid #3a4a41}
@@ -72,9 +76,11 @@ footer a{color:var(--mute);margin-right:16px}
 .cookie{position:fixed;left:12px;right:12px;bottom:12px;max-width:520px;margin:0 auto;background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:16px;font-size:14px;z-index:10}
 .cookie p{margin:0 0 10px}
 .cookie .btn{padding:9px 18px;font-size:14px}
+
 </style>
 </head>
 <body>
+
 
 <header>
   <div class="wrap">
@@ -88,7 +94,7 @@ footer a{color:var(--mute);margin-right:16px}
 <main class="wrap">
   <div class="hero">
     <h1 class="sr">GREEN OPS: RECON</h1>
-    <img class="logo" src="logo-web.webp" alt="Logo de GREEN OPS: RECON" width="640" height="640">
+    <img class="logo" src="logo.webp" alt="Logo de GREEN OPS: RECON" width="640" height="640">
     <p>Empieza con un garaje y acaba controlando la ciudad. Un juego idle gratis para Android y PC.</p>
 
     <!-- TRAILER: sube tu vídeo junto a este archivo con el nombre trailer.mp4 -->
@@ -117,7 +123,12 @@ footer a{color:var(--mute);margin-right:16px}
   <div class="lb" id="lb" hidden><img alt=""><button class="btn btn-o" aria-label="Cerrar">✕</button></div>
 
   <!-- ANUNCIO 728x90 -->
-  <div class="ad" style="width:728px;height:90px">Anuncio 728×90</div>
+  <div class="ad ad-728">
+<script>
+  atOptions = {'key':'8c802fa629a0e374cdb3abadd3ae2eff','format':'iframe','height':90,'width':728,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/8c802fa629a0e374cdb3abadd3ae2eff"></script>
+  </div>
 
   <section>
     <h2>El juego</h2>
@@ -125,7 +136,12 @@ footer a{color:var(--mute);margin-right:16px}
   </section>
 
   <!-- ANUNCIO 300x250 -->
-  <div class="ad" style="width:300px;height:250px">Anuncio 300×250</div>
+  <div class="ad ad-300">
+<script>
+  atOptions = {'key':'8144f6d0c86200a72aa625ebe04fab45','format':'iframe','height':250,'width':300,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/8144f6d0c86200a72aa625ebe04fab45"></script>
+  </div>
 
   <section id="ios">
     <h2>Juega en iPhone y iPad</h2>
@@ -145,13 +161,13 @@ footer a{color:var(--mute);margin-right:16px}
         <h3>Android</h3>
         <p>APK · GitHub · Android 8.0 o superior</p>
         <!-- pon aquí tu enlace de GitHub Releases (APK) -->
-        <a class="btn btn-g" href="https://github.com/GreenOpsRecon/GreenOps-Recon/releases/latest/download/GreenOps-Recon-Android.apk">Descargar APK</a>
+        <a class="btn btn-g" href="https://github.com/">Descargar APK</a>
       </div>
       <div class="box">
         <h3>PC</h3>
         <p>Windows 10/11 · GitHub</p>
         <!-- pon aquí tu enlace de GitHub Releases -->
-        <a class="btn btn-g" href="https://github.com/GreenOpsRecon/GreenOps-Recon/releases/latest/download/GreenOps-Recon-Windows-x64.zip">Descargar para PC</a>
+        <a class="btn btn-g" href="https://github.com/">Descargar para PC</a>
       </div>
     </div>
   </section>
@@ -159,19 +175,32 @@ footer a{color:var(--mute);margin-right:16px}
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> GREEN OPS: RECON · +18</span>
-    <span><a href="#privacidad">Privacidad</a><a href="#cookies">Cookies</a><a href="#contacto">Contacto</a></span>
+    <span>© <span id="yr"></span> GREEN OPS: RECON · Juego de ficción recomendado para mayores de 18 años</span>
+    <span><a href="privacidad.html">Privacidad</a><a href="privacidad.html#cookies">Cookies</a><a href="privacidad.html#responsable">Contacto</a></span>
   </div>
 </footer>
+
+<!-- ANUNCIO 160x600 lateral (solo pantallas grandes) -->
+<div class="rail">
+<script>
+  atOptions = {'key':'354a97557987c9c8a7122d648b9d7353','format':'iframe','height':600,'width':160,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/354a97557987c9c8a7122d648b9d7353"></script>
+</div>
 
 <!-- ANUNCIO 320x50 fijo en móvil -->
 <div class="sticky" id="sticky">
   <button class="x" id="stickyX" aria-label="Cerrar anuncio">✕</button>
-  <div class="ad">Anuncio 320×50</div>
+  <div class="ad">
+<script>
+  atOptions = {'key':'fa08ccf3454dbdefbc1c3952c51b10c7','format':'iframe','height':50,'width':320,'params':{}};
+</script>
+<script data-cfasync="false" src="https://bellnewyork.org/22/fa08ccf3454dbdefbc1c3952c51b10c7"></script>
+  </div>
 </div>
 
 <div class="cookie" id="cookie" hidden>
-  <p>Esta web usa cookies para mostrar anuncios.</p>
+  <p>Esta web usa cookies para mostrar anuncios. <a href="privacidad.html#cookies">Más información</a></p>
   <button class="btn btn-g" data-c="ok">Aceptar</button>
   <button class="btn btn-o" data-c="no">Rechazar</button>
 </div>
@@ -190,9 +219,9 @@ footer a{color:var(--mute);margin-right:16px}
   lb.addEventListener('click', () => { lb.hidden = true; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
   const ck = document.getElementById('cookie');
-  let ckv = null;
-  try { ckv = localStorage.getItem('go_ck'); } catch (e) {}
-  if (!ckv) ck.hidden = false;
+  let v = null;
+  try { v = localStorage.getItem('go_ck'); } catch (e) {}
+  if (!v) ck.hidden = false;
   ck.addEventListener('click', e => {
     const b = e.target.closest('[data-c]');
     if (!b) return;

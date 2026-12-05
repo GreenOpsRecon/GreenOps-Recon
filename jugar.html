@@ -40,9 +40,11 @@ html.tablet #rotate svg{animation-name:rot2}
 .btn-g{background:var(--g);color:#06140c}
 .btn-o{background:none;color:var(--ink);border:1px solid #3a4a41}
 .share{display:inline-block;vertical-align:-3px;width:18px;height:18px}
+
 </style>
 </head>
 <body>
+
 
 <!-- El juego: sube la carpeta del ZIP como "juego" (con su index.html dentro) -->
 <iframe id="game" class="pad" title="GREEN OPS: RECON" allow="autoplay; fullscreen"></iframe>
@@ -94,7 +96,7 @@ html.tablet #rotate svg{animation-name:rot2}
   const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
 
   const start = () => {
-    if (!game.src) game.src = 'juego.html';
+    if (!game.src) game.src = 'juego/index.html';
     // Android / navegadores que lo permiten: pantalla completa y bloqueo en vertical
     const el = document.documentElement;
     if (el.requestFullscreen && !document.fullscreenElement) {
@@ -111,7 +113,7 @@ html.tablet #rotate svg{animation-name:rot2}
   if (isIOS && !standalone && !seen) {
     tip.hidden = false;
   } else {
-    game.src = 'juego.html';
+    game.src = 'juego/index.html';
   }
 
   document.getElementById('playNow').addEventListener('click', () => {
