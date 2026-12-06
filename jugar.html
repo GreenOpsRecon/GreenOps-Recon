@@ -46,7 +46,7 @@ html.tablet #rotate svg{animation-name:rot2}
 <body>
 
 
-<!-- El juego: sube la carpeta del ZIP como "juego" (con su index.html dentro) -->
+<!-- El juego: juego.html (en la raíz de la web) -->
 <iframe id="game" class="pad" title="GREEN OPS: RECON" allow="autoplay; fullscreen"></iframe>
 
 <div id="rotate" role="alert">
@@ -96,7 +96,7 @@ html.tablet #rotate svg{animation-name:rot2}
   const standalone = window.navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
 
   const start = () => {
-    if (!game.src) game.src = 'juego/index.html';
+    if (!game.src) game.src = 'juego.html';
     // Android / navegadores que lo permiten: pantalla completa y bloqueo en vertical
     const el = document.documentElement;
     if (el.requestFullscreen && !document.fullscreenElement) {
@@ -113,7 +113,7 @@ html.tablet #rotate svg{animation-name:rot2}
   if (isIOS && !standalone && !seen) {
     tip.hidden = false;
   } else {
-    game.src = 'juego/index.html';
+    game.src = 'juego.html';
   }
 
   document.getElementById('playNow').addEventListener('click', () => {
